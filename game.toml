@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Tactics Ogre"
+id = "SLUS-00560"
+players = 1
+exe = "disc/SLUS_005.60"
+disc = "disc/Tactics Ogre (USA).cue"
+discs = ["disc/Tactics Ogre (USA).cue"]
+disc_serials = ["SLUS-00560"]
+load_address = "0x80157800"
+entry_pc = "0x801585C8"
+text_size = "0x00017800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tactics Ogre (USA) (Track 1).bin"
+cue_name = "Tactics Ogre (USA).cue"
+boot_exe = "SLUS_005.60"
+known_sizes = [28299264]
+known_md5 = [
+  "782b392e6072e79b83cbbd93a6fdefac",
+]
+known_sha1 = [
+  "82b3c12e738f7297c0fe2f84b9aa980aa22d824d",
+]
+known_crc32 = [
+  "0c5ea66b",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Tactics Ogre Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 3
+required_disc_fp = "f733b75707c41d801e6fff5bc954616b559a954f21a69c87316649510248203d"

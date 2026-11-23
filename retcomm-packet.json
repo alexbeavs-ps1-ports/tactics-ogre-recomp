@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "tactics-ogre-psx",
+  "name": "Tactics Ogre",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "tactics-ogre-recomp",
+  "rom_identity": {
+    "crc32": [
+      "0c5ea66b"
+    ],
+    "md5": [
+      "782b392e6072e79b83cbbd93a6fdefac"
+    ],
+    "sha1": [
+      "82b3c12e738f7297c0fe2f84b9aa980aa22d824d"
+    ],
+    "disc_serials": [
+      "SLUS-00560"
+    ],
+    "sizes": [
+      28299264
+    ],
+    "filenames": [
+      "Tactics Ogre (USA).cue",
+      "Tactics Ogre (USA) (Track 1).bin"
+    ],
+    "track_counts": [
+      3
+    ],
+    "disc_fps": [
+      "f733b75707c41d801e6fff5bc954616b559a954f21a69c87316649510248203d"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH1001.BIN",
+    "profile": "SCPH1001",
+    "crc32": [
+      "37157331"
+    ],
+    "md5": [
+      "924e392ed05558ffdb115408c263dccf"
+    ],
+    "sha1": [
+      "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
+    ],
+    "sha256": [
+      "71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH1001.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/tactics-ogre-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "tactics-ogre-*-windows-x64.zip",
+      "linux-x64": "tactics-ogre-*-linux-x64.zip",
+      "macos-arm64": "tactics-ogre-*-macos-arm64.zip",
+      "macos-x64": "tactics-ogre-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "tactics_ogre.exe",
+    "linux": "tactics_ogre",
+    "macos": "tactics_ogre"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/tactics-ogre-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}
